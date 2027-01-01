@@ -1,51 +1,51 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Exodia IDE Logo" width="128" />
+  <img src="src/assets/logo.png" alt="Exodia IDE Logo" width="128" />
 </p>
 
 <h1 align="center">Exodia IDE</h1>
 
 <p align="center">
-  <em>Léger comme un éditeur, puissant comme un IDE, libre comme ton code.</em>
+  <em>Light as an editor, powerful as an IDE, free as your code.</em>
 </p>
 
-**Exodia** est un environnement de développement intégré (IDE) écrit en **Go** avec **SDL2**, pensé pour un workflow Linux/NixOS sobre et rapide[cite: 2, 7, 13].
+**Exodia** is a lightweight Integrated Development Environment (IDE) written in **Go** with **SDL2**, built for a clean, fast Linux/NixOS workflow[cite: 2, 7].
 
-## Aperçu
+## Preview
 
-| Écran d'accueil | Édition Go & Terminal |
+| Welcome Screen | Go Editing & Terminal |
 | :---: | :---: |
-| ![Accueil Exodia](docs/screenshots/welcome.png) | ![Éditeur et terminal](docs/screenshots/editor-terminal.png) |
+| ![Exodia Welcome](docs/screenshots/welcome.png) | ![Editor and Terminal](docs/screenshots/editor-terminal.png) |
 
-| Sélecteur de langage | Explorateur de dossiers |
+| Language Picker | Folder Picker |
 | :---: | :---: |
-| ![Sélecteur de langage](docs/screenshots/language-picker.png) | ![Ouvrir un dossier](docs/screenshots/open-folder.png) |
+| ![Language Picker](docs/screenshots/language-picker.png) | ![Open Folder](docs/screenshots/open-folder.png) |
 
-| Paramètres & LSP | Menu contextuel |
+| Settings & LSP | Context Menu |
 | :---: | :---: |
-| ![Paramètres et LSP](docs/screenshots/settings-lsp.png) | ![Menu contextuel](docs/screenshots/context-menu.png)[cite: 6, 7, 8, 12, 13, 15] |
+| ![Settings and LSP](docs/screenshots/settings-lsp.png) | ![Context Menu](docs/screenshots/context-menu.png) |
 
-Autres vues incluses dans le dossier de captures :
-- `docs/screenshots/files-overlay.png` — recherche/liste rapide des fichiers (*Fichiers - jose*)[cite: 10]
-- `docs/screenshots/problems.png` — panneau *Problèmes*[cite: 9]
-- `docs/screenshots/version-git.png` — panneau *Version* (initialisation et suivi Git)[cite: 11]
-- `docs/screenshots/terminal-overlay.png` — terminal intégré actif[cite: 13]
+Additional views included in the screenshot set:
+- `docs/screenshots/files-overlay.png` — quick file search/list (*Fichiers - jose*)
+- `docs/screenshots/problems.png` — *Problems* panel
+- `docs/screenshots/version-git.png` — *Version* panel (Git initialization and tracking)
+- `docs/screenshots/terminal-overlay.png` — active embedded terminal[cite: 6, 7, 8, 9, 10, 11]
 
-*(Place tes captures d'écran dans `docs/screenshots/` avec les noms ci-dessus, ou adapte les chemins selon ton dépôt.)*
+*(Place your screenshots under `docs/screenshots/` using the filenames above, or adjust the paths to match your repository.)*
 
-## Contenu de l'archive (`exodia-edited.zip`)
+## Archive Contents (`exodia-edited.zip`)
 
-L'archive contient **54 entrées** (631 226 octets non compressés) organisées autour du paquet `exodia/` :
-- Cœur & édition : `buffer.go`, `editor.go`, `cli.go`, `main.go`, `logo.go`, `textcache.go`
-- Langages, complétion & LSP : `syntax.go`, `formatter.go`, `completion.go`, `completion_c.go`, `completion_library.go`, `lsp.go`, `lsp_installer.go`
-- Navigation & Git : `file_tree.go`, `filepicker.go`, `git.go`, `git_ui.go`, `terminal.go`
-- UI, thèmes & i18n : `ui_kit.go`, `theme.go`, `settings.go`, `i18n.go`, `translations.go`
-- Dépendances & Nix : `go.mod`, `go.sum`, `shell.nix`
-- Packaging & assets : `assets/logo.png`, `packaging/exodia.desktop`, `packaging/install-user.sh`, `packaging/README.md`, icônes `hicolor` (16×16 à 512×512)
-- Tests : `cli_test.go`, `completion_test.go`, `editor_test.go`, `formatter_test.go`, `helpers_test.go`, `i18n_test.go`, `language_ext_test.go`, `library_completion_test.go`, `lsp_installer_test.go`, `navigation_test.go`, `picker_test.go`, `support_test.go`, `syntax_test.go`, `terminal_test.go`, `version_git_test.go`[cite: 2]
+The archive contains **54 entries** (631,226 bytes uncompressed) organized around the `exodia/` package:
+- Core & editing: `buffer.go`, `editor.go`, `cli.go`, `main.go`, `logo.go`, `textcache.go`
+- Languages, completion & LSP: `syntax.go`, `formatter.go`, `completion.go`, `completion_c.go`, `completion_library.go`, `lsp.go`, `lsp_installer.go`
+- Navigation & Git: `file_tree.go`, `filepicker.go`, `git.go`, `git_ui.go`, `terminal.go`
+- UI, themes & i18n: `ui_kit.go`, `theme.go`, `settings.go`, `i18n.go`, `translations.go`
+- Dependencies & Nix: `go.mod`, `go.sum`, `shell.nix`
+- Packaging & assets: `assets/logo.png`, `packaging/exodia.desktop`, `packaging/install-user.sh`, `packaging/README.md`, `hicolor` icons (16×16 to 512×512)
+- Tests: `cli_test.go`, `completion_test.go`, `editor_test.go`, `formatter_test.go`, `helpers_test.go`, `i18n_test.go`, `language_ext_test.go`, `library_completion_test.go`, `lsp_installer_test.go`, `navigation_test.go`, `picker_test.go`, `support_test.go`, `syntax_test.go`, `terminal_test.go`, `version_git_test.go`[cite: 2]
 
-## Démarrage rapide & installation
+## Quick Start & Installation
 
-Après extraction de `exodia-edited.zip`, place-toi dans le dossier `exodia`, compile le binaire dans l'environnement `nix-shell` (ou avec Go et les dépendances SDL2/SDL2_ttf déjà installées sur ton système), exécute le script `packaging/install-user.sh` pour installer l'entrée bureau, les icônes et l'accès utilisateur, puis lance `exodia` ; tu peux aussi vérifier l'ensemble avec `go test ./...`[cite: 2] :
+After extracting `exodia-edited.zip`, enter the `exodia` directory, build the binary inside `nix-shell` (or directly with Go and SDL2/SDL2_ttf installed on your system), run `packaging/install-user.sh` to install the desktop entry, icons, and user-level binary access, and launch `exodia`; you can also verify the suite with `go test ./...`[cite: 2]:
 
 ```bash
 unzip exodia-edited.zip && cd exodia && nix-shell --run "go build -o exodia ." && chmod +x packaging/install-user.sh && ./packaging/install-user.sh && exodia
