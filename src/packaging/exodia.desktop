@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Exodia
+GenericName=IDE
+Comment=Environnement de développement intégré
+Exec=exodia %F
+Icon=exodia
+Terminal=false
+Categories=Development;IDE;TextEditor;
+StartupNotify=true
+StartupWMClass=exodia
+MimeType=text/plain;
